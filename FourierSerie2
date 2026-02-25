@@ -1,0 +1,43 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.integrate import simpson
+
+try:
+    datos = pd.read_csv('/content/drive/MyDrive/Colab Notebooks/TUARCHIVO.csv').dropna()
+    x = datos['second'].values
+    y = datos['amplitud'].values
+except FileNotFoundError:
+    print("Archivo no encontrado.")
+
+
+
+L = x[-1] - x[0]
+terms = 20       # Número de armónicos
+
+# Coeficientes de Fourier 
+
+a0 = (2.0 / L) * simpson(y, x)
+
+an = lambda n: (2.0 / L) * simpson(y * np.cos(2.0 * np.pi * n * x / L), x)
+bn = lambda n: (2.0 / L) * simpson(y * np.sin(2.0 * np.pi * n * x / L), x)
+
+#Reconstrucción de la señal (Suma de la serie)
+
+s = a0 / 2.0
+
+#  Términos de senos y cosenos
+for k in range(1, terms + 1):
+    s += an(k) * np.cos(2.0 * np.pi * k * x / L) + bn(k) * np.sin(2.0 * np.pi * k * x / L)
+
+
+plt.figure(figsize=(10, 6))
+plt.plot(x, y, label="Señal Original", color='blue', linewidth=2)
+plt.plot(x, s, label=f"Serie de Fourier ({terms} términos)", color='red', linestyle='--')
+plt.xlabel("Tiempo (x)")
+plt.ylabel("Amplitud (y)")
+plt.legend(loc='upper right')
+plt.title("Análisis de Serie de Fourier")
+#plt.grid(True, alpha=0.3)
+
+plt.show()
