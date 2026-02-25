@@ -1,0 +1,17 @@
+#Antes de ejecutar este codigo, debes de dar acceso a al drive de google a colab
+#Revisa los cambios que tienes que realizar para la ejecución correcta del codigo
+
+import pandas as pd
+
+datos = pd.read_csv('/content/drive/MyDrive/Colab Notebooks/ EL_NOMBRE_DE_TU_ARCHIVO').dropna()
+datos.head()
+
+#Esto solo se ejecuta si hay que cambiar información en las columnas
+import pandas as pd
+
+#renombrar la columna con el formato: {'nombre_viejo': 'nombre_nuevo'}
+datos = datos.rename(columns={'Volt': 'amplitud'})
+
+
+# Guarda el archivo con el cambio realizado
+datos.to_csv('/content/drive/MyDrive/Colab Notebooks/NuevoArchivo.csv', index=False)
